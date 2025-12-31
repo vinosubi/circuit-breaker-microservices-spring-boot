@@ -1,0 +1,43 @@
+spring:
+  application:
+    name: order-service
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/order_db?createDatabaseIfNotExist=true
+    username: root
+    password: admin123
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+
+server:
+  port: 8081
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      inventoryCb:
+        registerHealthIndicator: true
+        slidingWindowSize: 20                  # Increased from 10 → larger sample
+        permittedNumberOfCallsInHalfOpenState: 5
+        slidingWindowType: COUNT_BASED
+        minimumNumberOfCalls: 10              # Increased from 5 → needs more calls to evaluate
+        waitDurationInOpenState: 30s           # Increased from 5s → easier to observe recovery
+        failureRateThreshold: 60              # Increased from 50 → tolerates more failures
+        slowCallRateThreshold: 100
+        slowCallDurationThreshold: 6000
+        automaticTransitionFromOpenToHalfOpenEnabled: true  # Explicitly enable (default anyway)
+
+management:
+  health:
+    circuitbreakers:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: always
