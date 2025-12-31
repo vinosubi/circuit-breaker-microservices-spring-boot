@@ -85,6 +85,9 @@ Order placed successfully
 
 <img width="1163" height="721" alt="image" src="https://github.com/user-attachments/assets/49e9fb06-9e5f-4ee1-a768-b66fcfebf711" />
 
+Health Check
+   http://localhost:8081/actuator/health
+<img width="1912" height="208" alt="image" src="https://github.com/user-attachments/assets/5626f8dc-022b-4c06-a76c-4690b81bc3e1" />
 
 
 ❌ 2. Trigger Circuit Breaker (Inventory Down)
@@ -98,12 +101,22 @@ First ~10 calls:
 
 After threshold reached:
 ⚡ Instant fallback response
+First Hit
+<img width="1237" height="713" alt="image" src="https://github.com/user-attachments/assets/26b8ad4f-6020-4ed1-aeda-79682bec2894" />
+
+After 10 hit
+<img width="1241" height="792" alt="image" src="https://github.com/user-attachments/assets/5d8602cb-c70f-4174-ad72-64718bc14f87" />
 
 Verify Circuit Breaker State
 GET http://localhost:8081/actuator/health
 
 Response shows:
 "state": "OPEN"
+Health Check
+   http://localhost:8081/actuator/health
+   
+<img width="1918" height="229" alt="image" src="https://github.com/user-attachments/assets/7db13fa2-7ee7-4b40-91f5-3b61e2c5fb18" />
+
 
 🔄 3. HALF-OPEN & Recovery
 
@@ -111,12 +124,26 @@ Restart Inventory Service
 Wait ~30 seconds
 Send a few requests
 
+<img width="1262" height="782" alt="image" src="https://github.com/user-attachments/assets/739c2a25-788e-43f2-86a7-448818375259" />
+
 Observed States
 HALF_OPEN after retry window
+Health Check
+   http://localhost:8081/actuator/health
+   
+<img width="1918" height="234" alt="image" src="https://github.com/user-attachments/assets/177c9963-a717-4655-b800-1668b56e7bec" />
+
+Send 2-5 POST requests to /orders
+
+<img width="1262" height="835" alt="image" src="https://github.com/user-attachments/assets/fde62f95-fe0d-4f46-829e-f0f3a0a42c8d" />
+
 After 5 successful calls → CLOSED
 
-📊 Monitoring & Observability
+<img width="1918" height="217" alt="image" src="https://github.com/user-attachments/assets/7cbc24fa-0042-42a5-b357-6680343da443" />
 
+
+
+📊 Monitoring & Observability
 Health Check
    http://localhost:8081/actuator/health
 Circuit Breaker Events
